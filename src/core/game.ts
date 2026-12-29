@@ -7,7 +7,7 @@ import {equipVariant} from '../player/variants'
 import {Rig} from '../camera/rig'
 import {Input} from './input'
 import {profile} from '../config/profile'
-import {fx,soundSettings} from '../audio/sound'
+import {fx,soundSettings,ambience} from '../audio/sound'
 import {$,click,clamp} from '../ui/tools'
 import {panel,settings,controls,close} from '../ui/lobby'
 import {dispose} from '../ui/preview'
@@ -139,7 +139,7 @@ export class Game{
     this.effects.burst(muzzle.addScaledVector(dir,-.4),'shell')
   }
   resume(){
-    close();this.resize()
+    close();this.resize();this.hud.bindings()
     this.last=this.stamp=performance.now();this.frames=0
     this.input.play()
     this.renderer.setAnimationLoop(this.frame)
@@ -153,7 +153,7 @@ export class Game{
     this.pause()
   }
   private freeze(key=''){
-    this.fleet.stopSound()
+    ambience(false);this.fleet.stopSound()
     this.input.pause();this.input.modalKey=key
     this.renderer.setAnimationLoop(null)
   }
@@ -277,6 +277,7 @@ export class Game{
   }
   private render(dt:number){
     const p=this.player,a=this.actors[0]
+    ambience(true,a.air,p.pos.y<.5,this.time)
     this.island.update(p.pos.x,p.pos.z,this.time)
     equipVariant(this.rig.weapon,a.kit.weapons[a.kit.slot],profile.accent)
     let visible=true
@@ -310,6 +311,7 @@ export class Game{
     const vehicle=this.fleet.hint(p)
     const hint=a.air?this.flight!.hint:vehicle|| (door?'[ F ]  문 '+(door.open?'닫기':'열기'):this.loot.hint(p.pos))
     this.hud.show(this.time,p,a,this.alive,this.zone,hint)
+    $('hint').classList.toggle('ride',this.fleet.driving)
     if(this.fleet.driving)$('weapon').hidden=$('aim').hidden=true
     this.chart.mini(this.time,p.pos,p.yaw,this.zone,a.air?this.flight?.route:undefined)
   }

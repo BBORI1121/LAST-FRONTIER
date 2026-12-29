@@ -26,6 +26,16 @@ try{
  await click('close')
  for(const id of ['stats','keys','armory','mode','config']){
    await click(id)
+   if(id==='armory'){
+     await page.locator('[data-gun="3"]').click()
+     assert.match(await page.textContent('#gun-description'),/VEGA/)
+     await page.waitForTimeout(500);await shot('armory')
+   }
+   if(id==='keys'){
+     await click('rebind')
+     await page.selectOption('#bind-KeyM','KeyI')
+     await click('bind-done')
+   }
    if(id==='config'){
      await page.selectOption('#quality','0')
      await click('monitor')
@@ -43,8 +53,9 @@ try{
  await page.waitForFunction(()=>document.querySelector('#hint')?.textContent.includes('강하'))
  await shot('plane')
  assert.match(await page.textContent('#alive'),/20/)
- await key('m');await click('in');await page.locator('#chart').click()
- await shot('map');await key('m')
+ assert.equal(await page.textContent('#mapkey'),'I')
+ await key('i');await click('in');await page.locator('#chart').click()
+ await shot('map');await key('i')
  await key('f')
  await page.waitForFunction(()=>document.querySelector('#hint').textContent.includes('Space'))
  await key('Space');await page.waitForTimeout(1800);await shot('chute')

@@ -28,3 +28,6 @@
 #alive{font-size:10px;padding:6px}#log{font-size:10px}
 #compass{left:15%;font-size:1.2em}#compass:after{width:75px}
 }
+#hint.ride{bottom:5%;white-space:nowrap}
+@media(max-width:1000px){#hint.ride{bottom:19%;font-size:12px}}
+@media(max-width:640px){#hint.ride{white-space:normal;bottom:30%}}

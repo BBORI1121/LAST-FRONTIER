@@ -1,3 +1,4 @@
+import {mapKey} from '../config/bindings'
 import {profile} from '../config/profile'
 import type {Motion} from '../player/motion'
 import {clamp} from '../ui/tools'
@@ -27,13 +28,14 @@ export class Input{
       p.pitch=clamp(p.pitch-e.movementY*k*(profile.invert?-1:1),-1.37,1.37)
     })
     window.addEventListener('keydown',e=>{
-      if((e.code==='Escape'||e.code===this.modalKey)&&!e.repeat){if(e.code!=='Escape')e.preventDefault();escape();return}
+      const code=mapKey(e.code)
+      if((code==='Escape'||code===this.modalKey)&&!e.repeat){if(e.code!=='Escape')e.preventDefault();escape();return}
       if(!this.active||e.ctrlKey||e.altKey||e.metaKey)return
       e.preventDefault()
-      this.keys.add(e.code)
-      if(!e.repeat)action(e.code)
+      this.keys.add(code)
+      if(!e.repeat)action(code)
     })
-    window.addEventListener('keyup',e=>this.keys.delete(e.code))
+    window.addEventListener('keyup',e=>this.keys.delete(mapKey(e.code)))
     window.addEventListener('blur',()=>{if(this.active)escape()})
     document.addEventListener('pointerlockchange',()=>{
       if(!document.pointerLockElement&&this.active)escape()

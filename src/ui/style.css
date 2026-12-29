@@ -141,3 +141,10 @@ output{font:600 19px var(--display);text-align:right;width:28px}
 .weapons div{color:#bfccd7;margin-top:4px}
 .weapons small{letter-spacing:.045em;font-size:21px;margin-right:12px}
 @media(max-width:600px){.weapons{grid-template-columns:1fr}}
+.armory{display:grid;grid-template-columns:1.8fr 1fr;gap:18px;align-items:center;margin-bottom:18px}
+#gun-model{width:100%;height:min(200px,24vh);background:radial-gradient(#31465a,#0a1420);cursor:grab;touch-action:none}
+#gun-description{font-size:14px;line-height:1.9;color:#b4c6d5}
+#gun-description h3{font:600 2.2rem var(--display);color:white;margin-bottom:7px}
+.weapons button{justify-content:space-between;background:#080e1787;gap:5px;border:1px solid var(--line);padding:11px 14px;font-size:14px}
+.weapons button[aria-pressed=true]{border-color:var(--orange);background:#cc601920}
+@media(max-width:640px){.armory{grid-template-columns:1fr}.weapons button{padding:6px}}

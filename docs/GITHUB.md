@@ -2,6 +2,8 @@
 
 이 설정은 처음 한 번만 하면 됩니다. 이후에는 `main` 브랜치에 변경 사항을 저장할 때마다 GitHub가 게임을 검사하고 배포합니다. PC에 개발 프로그램을 설치하거나 명령어를 입력할 필요가 없습니다.
 
+이 프로젝트는 [BBORI1121/LAST-FRONTIER](https://github.com/BBORI1121/LAST-FRONTIER)에 파일이 올라가 있습니다. 해당 저장소를 사용하는 경우에는 **[Pages 설정 열기](https://github.com/BBORI1121/LAST-FRONTIER/settings/pages)**를 누르고 3번부터 진행하세요. 1번과 2번은 사본을 새 저장소에 배포할 때만 필요합니다.
+
 ## 1. 저장소 준비하기
 
 이미 GitHub 저장소에서 `src`, `index.html`, `package.json`, `.github/workflows/deploy.yml`이 보이면 **3번**으로 이동하세요.
@@ -46,6 +48,7 @@ GitHub 연결이 끊긴 경우 ChatGPT의 **설정 → 플러그인 → GitHub**
 | **Actions**가 비활성화됨 | **Settings → Actions → General**에서 GitHub가 제공하는 공식 Actions 실행을 허용합니다. 조직에서 관리하는 경우 관리자에게 문의합니다. |
 | **Run workflow**가 없음 | 저장소 기본 브랜치가 `main`이고 그 안에 `.github/workflows/deploy.yml`이 있는지 확인합니다. |
 | **build**가 빨간색 | 실패한 실행에서 **build**를 열고 빨간 단계의 메시지를 확인합니다. 저장소 첫 화면에 `package.json`, `package-lock.json`, `public`, `src`가 있는지 확인하세요. |
+| **deploy**가 회색이고 skipped로 표시됨 | Pages를 켜기 전에 시작한 실행입니다. 3번의 설정 후 새 워크플로를 실행하세요. |
 | **deploy**가 빨간색 | **Settings → Pages → Source**가 **GitHub Actions**인지 확인한 뒤 **Run workflow**를 다시 누릅니다. |
 | 404 또는 이전 화면 | **Settings → Pages → Visit site**의 실제 주소를 사용합니다. 첫 배포 후 반영에 몇 분 걸릴 수 있습니다. 최신 **deploy**가 성공하면 새로고침합니다. |
 

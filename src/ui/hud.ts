@@ -1,3 +1,4 @@
+import {label as binding} from '../config/bindings'
 import {clock,profile,save,level} from '../config/profile'
 import {current,type Fighter} from '../weapons/combat'
 import type {Motion} from '../player/motion'
@@ -23,8 +24,12 @@ export class Hud{
     <div id="health">${icon('heart-pulse')}<b id="hp"></b><span></span></div>
     <div id="radar"><div id="zone"></div><canvas id="mini" width="340" height="340"></canvas><div class="north">N</div></div>
     <div id="weapon"><div id="modeInfo"></div><div id="mag"></div></div>
-    <div id="help"><kbd>M</kbd> 지도　<kbd>Tab</kbd> 장비　<kbd>Esc</kbd> 메뉴</div>`
+    <div id="help"><kbd id="mapkey"></kbd> 지도　<kbd id="bagkey"></kbd> 장비　<kbd>Esc</kbd> 메뉴</div>`
     icons()
+  }
+  bindings(){
+    $('mapkey').textContent=binding('KeyM')
+    $('bagkey').textContent=binding('Tab')
   }
   say(t:number,msg:string){
     $('message').textContent=msg;this.until=t+2.75
@@ -46,10 +51,13 @@ export class Hud{
     const k=a.kit as Kit,w=current(a)
     const dir=(Math.round(-p.yaw*180/Math.PI)%360+360)%360
     $('compass').textContent=`${['N','NE','E','SE','S','SW','W','NW'][Math.round(dir/45)%8]}   ${String(dir).padStart(3,'0')}°`
-    $('hint').textContent=hint
+    $('hint').textContent=hint.replace(/\[ (F|M|Tab|Space|WASD) \]/g,(_,code:string)=>{
+      const key=code==='Tab'||code==='Space'?binding(code):Array.from(code,c=>binding('Key'+c)).join(' ')
+      return '[ '+key+' ]'
+    })
     $('alive').textContent=zone?`생존  ${total}　 |　${a.kills} 처치`:'자유 탐색'
     $('hp').textContent=String(Math.ceil(a.hp));$('health').style.setProperty('--hp',a.hp+'%')
-    $('protection').textContent=`헬멧 ${Math.ceil(k.helmet)}　방탄복 ${Math.ceil(k.armor)}　[H] 구급 ${k.meds}　[G] 연막 ${k.smoke}`
+    $('protection').textContent=`헬멧 ${Math.ceil(k.helmet)}　방탄복 ${Math.ceil(k.armor)}　[${binding("KeyH")}] 구급 ${k.meds}　[${binding("KeyG")}] 연막 ${k.smoke}`
     $('weapon').hidden=$('aim').hidden=a.air
     $('modeInfo').textContent=`${w.name} · ${w.auto&&a.auto?'연사':'단발'}`
     $('mag').textContent=k.magazines[k.slot]+' / '+k.ammo

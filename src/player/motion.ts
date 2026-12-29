@@ -1,5 +1,5 @@
 import {Vector3,MathUtils} from 'three'
-import {heightAt} from '../world/terrain'
+import {heightAt,roadDistance} from '../world/terrain'
 import type {Level} from '../physics/level'
 import type {OperatorPose} from './operator'
 import {fx} from '../audio/sound'
@@ -47,6 +47,10 @@ export class Motion{
     const travel=Math.hypot(this.pos.x-x,this.pos.z-z)
     this.distance+=travel
     if(ground)this.steps+=travel
-    if(this.steps>2.1){this.steps=0;fx('step',0,.65)}
+    if(this.steps>2.1){
+      this.steps=0
+      const surface=heightAt(x,z)<=0?'water':roadDistance(x,z)<4||Math.hypot(x,z)<52?'step':'grass'
+      fx(surface,0,.65)
+    }
   }
 }

@@ -1,3 +1,5 @@
+import {label} from '../config/bindings'
+import {rebind} from './rebind'
 import {guns} from '../weapons/data'
 import { $, click, icon, icons } from './tools'
 import { profile as p, level, save, levels, difficulties, clock } from '../config/profile'
@@ -76,8 +78,10 @@ export function refresh(){
   icons()
 }
 export function controls(exit=close){
-  const keys=[['W A S D','이동'],['마우스','시점 회전'],['Shift','달리기'],['Space','점프'],['C / Z','앉기 / 엎드리기'],['V','시점 전환'],['Q / E','기울이기'],['F','강하 / 습득 / 문 / 탑승'],['우클릭','조준'],['좌클릭','발사'],['R / B','재장전 / 발사 모드'],['1 2 3','무기 교체'],['Tab','인벤토리'],['H / G','회복 / 연막'],['M','전술 지도'],['Esc','일시정지']]
-  panel('CONTROLS','조작법',`<div class="controls">${keys.map(([key,title])=>`<div>${title}<kbd>${key}</kbd></div>`).join('')}</div><p>수송기에서 F로 강하하고 Space로 낙하산을 펼치세요. 차량은 F로 타고 내리며, WASD로 운전하고 Space로 제동합니다. 마우스가 잠기지 않으면 화면을 드래그해 시점을 돌릴 수 있습니다.</p>`,exit,true)
+  const combo=(s:string)=>Array.from(s,c=>label('Key'+c)).join(' ')
+  const keys=[[combo('WASD'),'이동'],['마우스','시점 회전'],[label('ShiftLeft'),'달리기'],[label('Space'),'점프'],[combo('CZ'),'앉기 / 엎드리기'],[combo('V'),'시점 전환'],[combo('QE'),'기울이기'],[combo('F'),'강하 / 습득 / 문 / 탑승'],['우클릭','조준'],['좌클릭','발사'],[combo('RB'),'재장전 / 발사 모드'],[[1,2,3].map(i=>label('Digit'+i)).join(' '),'무기 교체'],[label('Tab'),'인벤토리'],[combo('HG'),'회복 / 연막'],[combo('M'),'전술 지도'],['Esc','일시정지']]
+  panel('CONTROLS','조작법',`<div class="controls">${keys.map(([key,title])=>`<div>${title}<kbd>${key}</kbd></div>`).join('')}</div><p>수송기에서 ${combo('F')}로 강하하고 ${label('Space')}로 낙하산을 펼치세요. 차량은 ${combo('F')}로 타고 내리며, ${combo('WASD')}로 운전하고 ${label('Space')}로 제동합니다. 마우스가 잠기지 않으면 화면을 드래그해 시점을 돌릴 수 있습니다.</p><button id="rebind" class="primary">키 설정</button>`,exit,true)
+  click('rebind',()=>rebind(()=>controls(exit)))
 }
 export function settings(exit=close){
   const rows=[
@@ -125,8 +129,27 @@ async function studio(){
 function stats(){
   panel('SERVICE RECORD','전적',`<div class="numbers">${[['경기',p.matches],['승리',p.wins],['최고 순위',p.best?'#'+p.best:'—'],['처치',p.kills],['최장 생존',clock(p.survival)],['경험치',p.xp]].map(([k,v])=>`<div>${k}<strong>${v}</strong></div>`).join('')}</div><p>기록은 이 기기의 현재 브라우저에 저장됩니다.</p>`)
 }
-function arsenal(){
-  panel('FIELD MANUAL','무기 도감',`<div class="weapons">${guns.map(w=>`<section><small>${w.name}</small><b>${w.type}</b><div>피해 ${w.damage}${w===guns[4]?' × 8':''} · ${w.capacity}발 · ${w.range} m</div><div>${w.rpm} RPM · 재장전 ${w.reload}초</div></section>`).join('')}</div><p>돌격소총과 권총을 기본 지급합니다. 베일 섬 곳곳의 보급품에서 추가 무기를 획득하세요.</p>`,close,true)
+async function arsenal(){
+  panel('FIELD MANUAL','무기 도감',`<div class="armory"><canvas id="gun-model"></canvas>
+    <div id="gun-description"></div></div>
+    <div class="weapons">${guns.map((w,i)=>`<button data-gun="${i}" aria-pressed="${i===0}"><small>${w.name}</small>${w.type}</button>`).join('')}</div>
+    <p>총기를 선택하고 모델을 드래그해서 살펴보세요. 돌격소총과 권총을 기본 지급합니다.</p>`,close,true)
+  const canvas=$<HTMLCanvasElement>('gun-model')
+  let select:((i:number)=>void)|undefined,index=0
+  const buttons=document.querySelectorAll<HTMLButtonElement>('[data-gun]')
+  const show=(i:number)=>{
+    index=i
+    const w=guns[i]
+    $('gun-description').innerHTML=`<h3>${w.name}</h3>피해 ${w.damage}${i===4?' × 8':''} · ${w.capacity}발 · ${w.range} m<br>${w.rpm} RPM · 재장전 ${w.reload}초`
+    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+    select?.(i)
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0)
+  const {gallery}=await import('./gallery')
+  if(!canvas.isConnected)return
+  const view=gallery(canvas)
+  select=view.select;select(index)
+  cleanup=view.stop
 }
 function options(){
   panel('VALE ISLAND   /   1 km²','베일 섬',`<div class="banner"></div>
