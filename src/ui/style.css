@@ -136,3 +136,8 @@ output{font:600 19px var(--display);text-align:right;width:28px}
   #mode{height:48px}#start{height:48px;font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}#sparks{display:none}}
+.weapons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.weapons section{padding:16px;background:#090f1885;border-top:1px solid var(--line);font-size:14px}
+.weapons div{color:#bfccd7;margin-top:4px}
+.weapons small{letter-spacing:.045em;font-size:21px;margin-right:12px}
+@media(max-width:600px){.weapons{grid-template-columns:1fr}}

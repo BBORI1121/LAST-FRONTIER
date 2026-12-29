@@ -1,3 +1,4 @@
+import {guns} from '../weapons/data'
 import { $, click, icon, icons } from './tools'
 import { profile as p, level, save, levels, difficulties, clock } from '../config/profile'
 import { fx, soundSettings, unlock } from '../audio/sound'
@@ -67,6 +68,7 @@ export function panel(label:string,title:string,html:string,exit=close,wide=fals
   icons()
 }
 export function refresh(){
+  mode.textContent=p.battle?'솔로  ·  AI 19명  ·  '+difficulties[p.difficulty]:'자유 탐색  ·  개인 훈련'
   $('name').textContent=p.name
   $('level').textContent='LV. '+String(level()).padStart(2,'0')
   $('mute').innerHTML=icon(p.sound?'volume-2':'volume-x')
@@ -74,8 +76,8 @@ export function refresh(){
   icons()
 }
 export function controls(exit=close){
-  const keys=[['W A S D','이동'],['마우스','시점 회전'],['Shift','달리기'],['Space','점프'],['C / Z','앉기 / 엎드리기'],['V','시점 전환'],['Q / E','기울이기'],['F','문 열기 / 닫기'],['우클릭','조준'],['Esc','일시정지']]
-  panel('CONTROLS','조작법',`<div class="controls">${keys.map(([key,title])=>`<div>${title}<kbd>${key}</kbd></div>`).join('')}</div><p>PC의 키보드와 마우스로 플레이하세요. 마우스가 잠기지 않으면 화면을 드래그해 시점을 돌릴 수 있습니다.</p>`,exit,true)
+  const keys=[['W A S D','이동'],['마우스','시점 회전'],['Shift','달리기'],['Space','점프'],['C / Z','앉기 / 엎드리기'],['V','시점 전환'],['Q / E','기울이기'],['F','강하 / 습득 / 문'],['우클릭','조준'],['좌클릭','발사'],['R / B','재장전 / 발사 모드'],['1 2 3','무기 교체'],['Tab','인벤토리'],['H / G','회복 / 연막'],['M','전술 지도'],['Esc','일시정지']]
+  panel('CONTROLS','조작법',`<div class="controls">${keys.map(([key,title])=>`<div>${title}<kbd>${key}</kbd></div>`).join('')}</div><p>수송기에서 F로 강하하고 Space로 낙하산을 펼치세요. PC 키보드와 마우스를 사용하세요. 마우스가 잠기지 않으면 화면을 드래그해 시점을 돌릴 수 있습니다.</p>`,exit,true)
 }
 export function settings(exit=close){
   const rows=[
@@ -124,11 +126,21 @@ function stats(){
   panel('SERVICE RECORD','전적',`<div class="numbers">${[['경기',p.matches],['승리',p.wins],['최고 순위',p.best?'#'+p.best:'—'],['처치',p.kills],['최장 생존',clock(p.survival)],['경험치',p.xp]].map(([k,v])=>`<div>${k}<strong>${v}</strong></div>`).join('')}</div><p>기록은 이 기기의 현재 브라우저에 저장됩니다.</p>`)
 }
 function arsenal(){
-  panel('FIELD MANUAL','무기 도감',`<div class="banner"></div><h3>VX-4 &nbsp; | &nbsp; 돌격소총</h3><p>기본 지급 장비 · 중거리용 전자동 소총입니다.</p>`)
+  panel('FIELD MANUAL','무기 도감',`<div class="weapons">${guns.map(w=>`<section><small>${w.name}</small><b>${w.type}</b><div>피해 ${w.damage}${w===guns[4]?' × 8':''} · ${w.capacity}발 · ${w.range} m</div><div>${w.rpm} RPM · 재장전 ${w.reload}초</div></section>`).join('')}</div><p>돌격소총과 권총을 기본 지급합니다. 베일 섬 곳곳의 보급품에서 추가 무기를 획득하세요.</p>`,close,true)
 }
 function options(){
-  panel('VALE ISLAND','베일 섬',`<div class="banner"></div><h3>자유 탐색</h3><p>1 km × 1 km · 제약 없이 지형과 건물을 탐색하세요.</p><button class="primary" id="done">확인</button>`)
-  click('done',close)
+  panel('VALE ISLAND   /   1 km²','베일 섬',`<div class="banner"></div>
+    <label class="field">게임 모드<select id="kind"><option value="1">솔로 배틀로얄</option><option value="0">자유 탐색</option></select></label>
+    <label class="field" id="diff">AI 난이도<select id="difficulty">${difficulties.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select></label>
+    <p id="intro"></p><button class="primary" id="done">적용</button>`)
+  const kind=$<HTMLSelectElement>('kind'),difficulty=$<HTMLSelectElement>('difficulty')
+  kind.value=p.battle?'1':'0';difficulty.value=String(p.difficulty)
+  const change=()=>{
+    $('diff').hidden=kind.value==='0'
+    $('intro').textContent=kind.value==='1'?'수송기에서 강하해 19명의 AI와 경쟁하세요. 7단계에 걸쳐 줄어드는 안전 구역 안에서 마지막까지 생존하세요.':'베일 항구에서 시작합니다. 안전 구역과 AI 없이 사격, 파밍, 이동을 연습하세요.'
+  }
+  kind.onchange=change;change()
+  click('done',()=>{p.battle=kind.value==='1';p.difficulty=+difficulty.value;save();refresh();close()})
 }
 export function init(start:()=>void){
   click('lobby',()=>{close();$('home').animate([{opacity:.72},{opacity:1}],300)})

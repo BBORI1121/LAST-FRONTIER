@@ -5,13 +5,15 @@ export class Input{
   keys=new Set<string>()
   active=false
   firing=false
+  pressed=false
+  modalKey=""
   constructor(private canvas:HTMLCanvasElement,private actor:()=>Motion,action:(code:string)=>void,escape:()=>void){
     canvas.oncontextmenu=e=>e.preventDefault()
     canvas.onmousedown=e=>{
       if(!this.active)return
       if(!document.pointerLockElement)this.capture()
       if(e.button===2)this.actor().aiming=true
-      if(e.button===0)this.firing=true
+      if(e.button===0)this.firing=this.pressed=true
     }
     window.addEventListener('mouseup',e=>{
       if(!this.active)return
@@ -25,7 +27,7 @@ export class Input{
       p.pitch=clamp(p.pitch-e.movementY*k*(profile.invert?-1:1),-1.37,1.37)
     })
     window.addEventListener('keydown',e=>{
-      if(e.code==='Escape'&&!e.repeat){escape();return}
+      if((e.code==='Escape'||e.code===this.modalKey)&&!e.repeat){if(e.code!=='Escape')e.preventDefault();escape();return}
       if(!this.active||e.ctrlKey||e.altKey||e.metaKey)return
       e.preventDefault()
       this.keys.add(e.code)
@@ -41,11 +43,11 @@ export class Input{
     try{this.canvas.requestPointerLock?.()?.catch(()=>{})}catch{/* 임베디드 환경은 드래그 사용 */}
   }
   play(lock=true){
-    this.active=true;this.canvas.focus()
+    this.modalKey='';this.active=true;this.canvas.focus()
     if(lock)this.capture()
   }
   pause(){
-    this.actor().aiming=false;this.keys.clear();this.firing=false;this.active=false
+    this.actor().aiming=false;this.keys.clear();this.firing=this.pressed=false;this.active=false
     if(document.pointerLockElement)document.exitPointerLock()
   }
 }

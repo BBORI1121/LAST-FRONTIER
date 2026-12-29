@@ -1,0 +1,25 @@
+#kit{font-size:13px;line-height:1.5}
+.kit-limit,.kit-item,#kit-split{display:flex;align-items:center;gap:7px}
+.kit-limit{margin:0 0 14px;color:#d3dfe7}
+.kit-limit strong{font:600 19px var(--display);color:white;letter-spacing:.03em}
+.kit-limit meter{flex:1;min-width:30px;height:10px;background:#ffffff18}
+.kit-limit meter::-webkit-meter-bar{background:none;border:0}
+.kit-limit meter::-webkit-meter-optimum-value{background:#73d6bf}
+.kit-grid{display:grid;grid-template-columns:4fr 5fr;gap:12px}
+.kit-grid section{background:#09111c77;padding:10px;min-height:76px;border:1px solid var(--line)}
+.kit-grid h3{color:#abc1d4;font-size:13px;font-weight:600;margin:0 0 8px}
+.kit-grid section+section{margin-top:12px}
+.kit-grid .kit-hover{border-color:var(--orange);background:#5c422640}
+.kit-item{margin-top:4px;padding:5px 7px;min-height:36px;background:#9bbdd012;cursor:grab}
+.kit-item:hover{background:#9bbdd023}
+.kit-item span{font-weight:580;margin-right:auto}
+.kit-item svg{color:#a9bfd2;flex-shrink:0}
+.kit-item b,.kit-item em{color:#ffa45d;font:600 12px 'Noto Sans KR Variable'}
+.kit-active{border-left:2px solid var(--orange)}
+#kit button{font-size:12px;background:#bbc8de17;color:#c7d9e7;white-space:nowrap;padding:4px 6px}
+#kit button[data-op=use]{color:#ffac79}
+#kit button:hover{background:#ff8a42;color:#0c1723}
+#kit-info{color:#c5cfdb;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;min-height:3.5em}
+#kit-split{padding:10px 0}
+#kit-count{width:90px;padding:4px 6px}
+@media(max-width:670px){.kit-grid{grid-template-columns:1fr}.kit-grid section{padding:7px}.kit-item{gap:5px}.kit-item svg{display:none}#kit{font-size:12px}}

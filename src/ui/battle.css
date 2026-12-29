@@ -1,0 +1,30 @@
+#radar{right:3%;bottom:5%;width:clamp(135px,14.8vw,295px);background:#07141de0;border:1px solid #d7e1e75e}
+#mini{width:100%;display:block}
+.north{position:absolute;top:2.2em;left:49%;font:600 1em var(--display)}
+#zone{font-size:.89em;text-align:center;padding:6px 0}
+#weapon{right:calc(3.9% + clamp(135px,14.8vw,295px));text-align:right}
+#modeInfo{font:600 .53em 'Noto Sans KR Variable';color:#e7eced}
+#protection{bottom:calc(5% + 3em + 18px);left:3%;font-size:.92em}
+#log{top:calc(4% + 58px);right:3%;text-align:right;white-space:pre;line-height:2;font-size:.92em}
+#action,#marker,#danger,#waypoint,#message{left:50%;transform:translate(-50%,-50%);text-align:center}
+#action{top:58%;color:#fff}
+#marker{top:50%;font:400 54px sans-serif}
+#damage{top:50%;left:50%;height:195px;width:195px;border-top:9px solid #ff4c25;border-radius:100%;mask-image:linear-gradient(black 4%,transparent 19%)}
+#danger{top:21%;color:#d5f5ff;font-size:1.18em;padding:.5em 1.4em;background:#003754bf;border:1px solid #6be5ff}
+#message{top:28%;font-size:1.13em;color:#ffdbb6}
+#waypoint{top:15%;color:#ffbd74}
+#chart{max-height:50vh;max-width:100%;aspect-ratio:1;display:block;margin:auto;cursor:crosshair;touch-action:none}
+.mapbar{display:flex;gap:24px;align-items:center;justify-content:center;font-size:.9em;margin:12px auto 0}
+.mapbar button{padding:6px}
+#overlay:has(#chart) .panel{width:min(93vw,calc(50vh + 60px))}
+@media(max-width:850px){
+#help{font-size:10px}#help kbd{font-size:12px;padding:2px}
+#weapon{font-size:1.35em}#protection{font-size:.8em;bottom:calc(5% + 50px)}
+}
+@media(max-width:680px){
+#help{display:none}#weapon{font-size:1.32em;padding:6px;right:3%;bottom:calc(5% + 163px)}
+#health{padding:6px;font-size:1.1em}#protection{width:130px}
+#hint{font-size:12px;max-width:58vw;bottom:38%}
+#alive{font-size:10px;padding:6px}#log{font-size:10px}
+#compass{left:15%;font-size:1.2em}#compass:after{width:75px}
+}

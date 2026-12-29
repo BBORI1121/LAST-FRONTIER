@@ -50,5 +50,12 @@ export class Level {
     }
     return limit
   }
+  park(o:Obstacle,yaw:number){
+    const desc=R.ColliderDesc.cuboid(o.w/2,o.h/2,o.d/2).setTranslation(o.x,o.y,o.z)
+    desc.setRotation({x:0,y:Math.sin(yaw/2),z:0,w:Math.cos(yaw/2)})
+    const collider=this.world.createCollider(desc)
+    this.world.step()
+    return ()=>{this.world.removeCollider(collider,true);this.world.step()}
+  }
   dispose(){this.world.free()}
 }

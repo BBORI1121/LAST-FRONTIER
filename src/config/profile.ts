@@ -1,6 +1,6 @@
 export const levels = ['매우 낮음','낮음','보통','높음','매우 높음']
 export const difficulties = ['쉬움','보통','어려움']
-const defaults = {name:'Ranger', accent:'#ff7021', difficulty:1, quality:2, sound:true, volume:45, music:28,
+const defaults = {name:'Ranger', accent:'#ff7021', battle:true, difficulty:1, quality:2, sound:true, volume:45, music:28,
   sense:45, invert:false, monitor:false, matches:0, wins:0, kills:0, best:0, xp:0, survival:0}
 const key = 'lf.profile.v1'
 export const profile = {...defaults}

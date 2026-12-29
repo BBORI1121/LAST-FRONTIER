@@ -8,9 +8,9 @@
 #alive{right:3%;top:4%}
 #weapon{right:3%;bottom:5%;font:600 1.8em var(--display)}
 #health{display:flex;align-items:center;gap:10px;bottom:5%;left:3%;font:600 1.5em var(--display)}
-#health span{width:min(18vw,250px);height:9px;background:linear-gradient(90deg,white var(--hp,100%),#ffffff36 0)}
+#health span{width:min(19vw,290px);height:9px;background:linear-gradient(90deg,white var(--hp,100%),#ffffff36 0)}
 #health svg{width:1em}
-#hint{bottom:32%;left:50%;transform:translateX(-50%)}
+#hint{bottom:24%;left:50%;transform:translateX(-50%)}
 #hint:empty{display:none}
 #help{left:3%;top:4%}
 #help kbd{color:white;background:#0006}
