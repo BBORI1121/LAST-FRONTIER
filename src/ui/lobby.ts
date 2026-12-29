@@ -76,8 +76,8 @@ export function refresh(){
   icons()
 }
 export function controls(exit=close){
-  const keys=[['W A S D','이동'],['마우스','시점 회전'],['Shift','달리기'],['Space','점프'],['C / Z','앉기 / 엎드리기'],['V','시점 전환'],['Q / E','기울이기'],['F','강하 / 습득 / 문'],['우클릭','조준'],['좌클릭','발사'],['R / B','재장전 / 발사 모드'],['1 2 3','무기 교체'],['Tab','인벤토리'],['H / G','회복 / 연막'],['M','전술 지도'],['Esc','일시정지']]
-  panel('CONTROLS','조작법',`<div class="controls">${keys.map(([key,title])=>`<div>${title}<kbd>${key}</kbd></div>`).join('')}</div><p>수송기에서 F로 강하하고 Space로 낙하산을 펼치세요. PC 키보드와 마우스를 사용하세요. 마우스가 잠기지 않으면 화면을 드래그해 시점을 돌릴 수 있습니다.</p>`,exit,true)
+  const keys=[['W A S D','이동'],['마우스','시점 회전'],['Shift','달리기'],['Space','점프'],['C / Z','앉기 / 엎드리기'],['V','시점 전환'],['Q / E','기울이기'],['F','강하 / 습득 / 문 / 탑승'],['우클릭','조준'],['좌클릭','발사'],['R / B','재장전 / 발사 모드'],['1 2 3','무기 교체'],['Tab','인벤토리'],['H / G','회복 / 연막'],['M','전술 지도'],['Esc','일시정지']]
+  panel('CONTROLS','조작법',`<div class="controls">${keys.map(([key,title])=>`<div>${title}<kbd>${key}</kbd></div>`).join('')}</div><p>수송기에서 F로 강하하고 Space로 낙하산을 펼치세요. 차량은 F로 타고 내리며, WASD로 운전하고 Space로 제동합니다. 마우스가 잠기지 않으면 화면을 드래그해 시점을 돌릴 수 있습니다.</p>`,exit,true)
 }
 export function settings(exit=close){
   const rows=[

@@ -17,6 +17,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      pages_ready: ${{ steps.pages.outputs.enabled }}
     permissions:
       contents: read
     steps:
@@ -37,12 +39,25 @@ jobs:
         run: |
           test -s dist/index.html
           test -s dist/THIRD_PARTY_NOTICES.txt
+      # 새 저장소에서 Pages를 켜기 전에도 빌드 검증과 산출물 저장은 실행한다.
+      - id: pages
+        name: Check Pages activation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          enabled=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.has_pages')
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+          if [ "$enabled" != true ]; then
+            echo "::warning::Pages 미활성화로 게시를 건너뜁니다. Settings → Pages → Source에서 GitHub Actions를 선택한 뒤 Run workflow를 누르세요."
+            echo "게시 대기 중입니다. [Pages 설정](https://github.com/$GITHUB_REPOSITORY/settings/pages)에서 GitHub Actions를 선택하세요." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.pages_ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

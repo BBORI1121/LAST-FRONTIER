@@ -12,6 +12,7 @@ import {$,click,clamp} from '../ui/tools'
 import {panel,settings,controls,close} from '../ui/lobby'
 import {dispose} from '../ui/preview'
 import {actor,Combat,current,eye,type Fighter} from '../weapons/combat'
+import {Fleet} from '../vehicles/fleet'
 import {Bots} from '../ai/bots'
 import {Loot,Kit} from '../inventory/loot'
 import {Zone} from '../systems/zone'
@@ -41,6 +42,7 @@ export class Game{
   actors:Fighter[]=[]
   combat!:Combat
   loot!:Loot
+  fleet!:Fleet
   bots?:Bots
   zone?:Zone
   flight?:Flight
@@ -67,6 +69,7 @@ export class Game{
     $('perf').hidden=!profile.monitor
   }
   private clear(){
+    this.fleet?.dispose()
     this.flight?.dispose();this.zone?.dispose();this.loot?.dispose()
     this.flight=undefined;this.zone=undefined;this.bots=undefined
     this.chart.reset();this.effects.reset()
@@ -81,6 +84,7 @@ export class Game{
     this.running=true;this.finished=false;this.time=0
     this.player=new Motion()
     this.hud=new Hud()
+    this.fleet=new Fleet(this.scene,this.level,this.island.obstacles)
     this.loot=new Loot(this.scene,this.island.lootSpots,this.level)
     this.rig=new Rig(profile.accent)
     this.scene.add(this.rig.camera)
@@ -149,6 +153,7 @@ export class Game{
     this.pause()
   }
   private freeze(key=''){
+    this.fleet.stopSound()
     this.input.pause();this.input.modalKey=key
     this.renderer.setAnimationLoop(null)
   }
@@ -175,6 +180,12 @@ export class Game{
       this.freeze(c);this.chart.show(p.pos,p.yaw,()=>this.resume(),this.zone,this.flight?.route);return
     }
     if(a.air){this.flight?.key(c);return}
+    if(c==='KeyF'&&this.fleet.interact(p)){
+      a.reload=a.healing=0
+      this.input.firing=this.input.pressed=false
+      return
+    }
+    if(this.fleet.driving)return
     p.action(c)
     if(c==='Tab'){
       this.freeze(c);a.reload=0
@@ -231,7 +242,11 @@ export class Game{
     const falling=a.air
     if(this.flight&&this.time<90)this.flight.step(dt,input.keys)
     if(falling&&!a.air){p.landing=1;fx('step',0,1.5)}
-    if(!a.air){
+    if(this.fleet.driving){
+      this.fleet.step(dt,input.keys,p)
+      a.aim=p.aiming=false;a.speed=0
+      input.firing=input.pressed=false
+    }else if(!a.air){
       p.step(dt,input.keys,this.level)
       a.speed=p.speed;a.aim=p.aiming;a.eye=p.eye
       if(input.pressed||input.firing&&current(a).auto&&a.auto){
@@ -265,7 +280,11 @@ export class Game{
     this.island.update(p.pos.x,p.pos.z,this.time)
     equipVariant(this.rig.weapon,a.kit.weapons[a.kit.slot],profile.accent)
     let visible=true
-    if(a.air){
+    this.fleet.frame(p,this.time,dt,this.rig.camera)
+    if(this.fleet.driving){
+      this.rig.weapon.gun.visible=false
+      visible=false
+    }else if(a.air){
       this.rig.weapon.gun.visible=false
       this.flight!.frame(this.rig.camera,p.pitch)
     }else{
@@ -288,8 +307,10 @@ export class Game{
     this.effects.frame(dt,this.time,this.combat.shots)
     this.renderer.render(this.scene,this.rig.camera)
     const door=this.door()
-    const hint=a.air?this.flight!.hint:door?'[ F ]  문 '+(door.open?'닫기':'열기'):this.loot.hint(p.pos)
+    const vehicle=this.fleet.hint(p)
+    const hint=a.air?this.flight!.hint:vehicle|| (door?'[ F ]  문 '+(door.open?'닫기':'열기'):this.loot.hint(p.pos))
     this.hud.show(this.time,p,a,this.alive,this.zone,hint)
+    if(this.fleet.driving)$('weapon').hidden=$('aim').hidden=true
     this.chart.mini(this.time,p.pos,p.yaw,this.zone,a.air?this.flight?.route:undefined)
   }
   frame=(now:number)=>{
