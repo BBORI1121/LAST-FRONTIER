@@ -1,0 +1,6 @@
+import {createIcons, House, UserRound, Crosshair, ChartNoAxesColumn, Settings, Volume2, VolumeX, ChevronRight, ChevronsRight, ChevronDown, Keyboard, Pencil, Maximize, Minimize, X, MapPin, Shield, Medal, UsersRound, LocateFixed, Monitor, Trophy, Mouse, Rotate3d, ArrowLeft, Swords, TriangleAlert, CircleHelp, SlidersHorizontal, AudioLines, Play, PackageOpen, HeartPulse, Target, Skull, Compass, CircleDot, Clock3, Check, ZoomIn, ZoomOut, Map, Radio, Plane, Backpack, Layers} from 'lucide'
+export const icons=()=>createIcons({icons:{House,UserRound,Crosshair,ChartNoAxesColumn,Settings,Volume2,VolumeX,ChevronRight,ChevronsRight,ChevronDown,Keyboard,Pencil,Maximize,Minimize,X,MapPin,Shield,Medal,UsersRound,LocateFixed,Monitor,Trophy,Mouse,Rotate3d,ArrowLeft,Swords,TriangleAlert,CircleHelp,SlidersHorizontal,AudioLines,Play,PackageOpen,HeartPulse,Target,Skull,Compass,CircleDot,Clock3,Check,ZoomIn,ZoomOut,Map,Radio,Plane,Backpack,Layers}})
+export const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
+export function click(id:string, fn:()=>void){$(id).onclick=fn}
+export const icon=(name:string)=>`<i data-lucide="${name}"></i>`
+export const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n))

@@ -1,0 +1,70 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+import {existsSync,mkdirSync} from 'node:fs'
+const url=process.env.GAME_URL||'http://localhost:5173/'
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})
+const errors=[]
+mkdirSync('test-results',{recursive:true})
+try{
+ const page=await browser.newPage({reducedMotion:'reduce',viewport:{width:1440,height:900}})
+ page.on('pageerror',e=>{errors.push(e.message);console.log(e)})
+ page.on('console',msg=>{if(msg.type()==='error'){errors.push(msg.text());console.log(msg.text())}})
+ const shot=name=>page.screenshot({path:'test-results/'+name+'.jpg',quality:90})
+ const click=async id=>page.locator('#'+id).click()
+ const key=async code=>page.keyboard.press(code)
+ await page.goto(url,{waitUntil:'networkidle'})
+ await page.waitForSelector('#start')
+ await page.evaluate(()=>document.fonts.ready)
+ await shot('lobby')
+ console.log('lobby loaded');await click('profile');await page.fill('#nick','파수꾼');await key('Enter')
+ assert.equal(await page.textContent('#name'),'파수꾼')
+ await click('character')
+ await page.waitForTimeout(1800);await shot('studio')
+ await page.locator('[data-color]').nth(2).click()
+ await click('close')
+ for(const id of ['stats','keys','armory','mode','config']){
+   await click(id)
+   if(id==='config'){
+     await page.selectOption('#quality','0')
+     await click('monitor')
+   }
+   await click('close')
+ }
+ await page.reload({waitUntil:'networkidle'})
+ assert.equal(await page.textContent('#name'),'파수꾼')
+ await page.setViewportSize({width:390,height:844})
+ await page.waitForTimeout(750)
+ await shot('small')
+ await page.setViewportSize({width:1024,height:640})
+ console.log('start');await click('start')
+ await page.waitForSelector('#hud #aim',{timeout:60000})
+ await page.waitForTimeout(2400)
+ await shot('field')
+ console.log('field loaded')
+ if(await page.evaluate(()=>!!window.frontier)){
+   const state=()=>page.evaluate(()=>{const g=window.frontier,p=g.player;return {pos:p.pos.toArray(),first:p.first,stance:p.stance,time:g.time,active:g.input.active}})
+   console.log(await state())
+   await page.keyboard.down('w')
+   await page.waitForFunction(()=>window.frontier.player.pos.z< -1)
+   await page.keyboard.up('w')
+   await key('v');await key('c')
+   assert.equal((await state()).first,true)
+   assert.equal((await state()).stance,'crouch')
+   await key('z');assert.equal((await state()).stance,'prone')
+   await key('z');await key('Space')
+   await page.waitForFunction(()=>window.frontier.player.pos.y>2.55)
+   await page.evaluate(()=>window.frontier.player.pos.set(-6.2,2.4,-8))
+   await page.waitForFunction(()=>document.querySelector('#hint').textContent.includes('열기'))
+   await key('f')
+   await page.waitForFunction(()=>document.querySelector('#hint').textContent.includes('닫기'))
+   console.log('motion, first person, jump, posture, door OK')
+ }
+ await key('Escape')
+ await click('resume')
+ await page.waitForTimeout(600)
+ await key('Escape')
+ await click('back')
+ assert.ok(await page.isVisible('#home'))
+ assert.deepEqual(errors,[])
+ console.log('PASS',url)
+}finally{await browser.close()}

@@ -1,0 +1,138 @@
+@import '@fontsource-variable/noto-sans-kr';
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+:root{font-family:'Noto Sans KR Variable',sans-serif;--orange:#ff7725;--paper:#f3f4f3;--line:rgba(220,234,255,.16);--display:'Barlow Condensed',sans-serif;color:var(--paper);background:#0b1017;color-scheme:dark;--edge:4.1vw}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{overflow:hidden;user-select:none;letter-spacing:-.02em}
+#home,#game,#loading,#overlay,#app{position:fixed;inset:0}
+button,input,select{color:inherit;font:inherit;letter-spacing:inherit;outline-offset:4px;accent-color:var(--orange)}
+button{border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:color .2s,background .2s,transform .2s,filter .2s}
+button:hover{color:var(--orange)}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:2px solid var(--orange)}
+svg{width:1.25em;height:1.25em;vertical-align:middle;stroke-width:1.9}
+#home{isolation:isolate;overflow:hidden;animation:fade .6s}
+#art,.shade,#sparks{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#art{top:5.5%;background:url('/assets/textures/lobby.webp') 55% 36%/cover;animation:drift 30s ease-in-out infinite alternate}
+.shade{background:linear-gradient(180deg,#050b13db,#070d1800 24%,transparent 65%,#060c16d9),linear-gradient(90deg,#07111bc9,#08131f38 38%,transparent 58%)}
+#sparks i{position:absolute;height:1.5px;border-radius:90%;background:orange;box-shadow:0 0 5px 1px #fa5b15;animation:ember 10s linear infinite}
+@keyframes ember{0%{opacity:0;transform:translate(-30px,60px)}25%{opacity:.95}100%{opacity:0;transform:translate(10vw,-34vh) rotate(-37deg)}}
+@keyframes drift{to{transform:scale(1.035) translate(-.4%,.45%)}}
+@keyframes fade{from{opacity:0}}
+header,footer,.personal,nav,footer>div,.who,.status{display:flex;align-items:center}
+header,footer{width:100%;position:absolute;padding:0 var(--edge);background:#080f19a6;backdrop-filter:blur(12px)}
+header{height:clamp(68px,9.7vh,96px);border-bottom:1px solid var(--line);font-size:clamp(15px,1.18vw,21px);font-weight:650}
+.logo{width:clamp(48px,4.1vw,78px);margin-right:3vw}
+.divider{width:1px;height:1.45em;background:#ffffff36;flex-shrink:0}
+nav{height:100%;margin-left:2.7vw;gap:clamp(22px,3.1vw,65px);white-space:nowrap}
+nav button{height:100%;min-width:3.65em;color:#e3e6e8;position:relative}
+nav button:after{position:absolute;bottom:0;width:100%;height:3px;content:"";background:var(--orange);transform:scaleX(0);transition:transform .2s}
+nav button:hover:after,nav button.active:after{transform:scaleX(1)}
+nav .active{color:var(--orange);background:linear-gradient(transparent 65%,#ff772511)}
+.personal{margin-left:auto;gap:clamp(9px,1.5vw,33px)}
+#profile{gap:.72em;font-size:.95em}
+#profile>.lucide{font-size:.75em;color:#bfc6cb}
+#profile:hover>.lucide{color:var(--orange)}
+.who{flex-direction:column;align-items:flex-start;gap:3px}
+#name{max-width:13vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#level{color:#ff9449;font:600 .88em var(--display);letter-spacing:.09em}
+.rank svg{width:2.45em;height:2.65em}
+.square{height:2em;width:2em;font-size:1.1em}
+.hero{position:absolute;left:6.7vw;top:49%;transform:translateY(-46%);font-size:min(9.25vw,14.6vh);width:max-content}
+.kicker{font:600 clamp(14px,.14em,26px) var(--display);letter-spacing:.37em;display:flex;align-items:center;gap:1em;color:#ff893e;margin:0 0 1.18em .1em}
+.kicker:before{content:'';width:2.4em;height:2px;background:var(--orange)}
+h1{font:400 1em/1.025 'Anton',Impact,sans-serif;letter-spacing:.003em;mask-size:100% 100%;margin-left:-.02em;color:#f6f4ec;width:max-content}
+.slashes{display:inline-flex;transform:skew(-21deg);gap:.048em;margin:0 0 .02em .17em}
+.slashes i{display:block;width:.095em;height:.45em;background:var(--orange)}
+.actions{font-size:clamp(14px,1.19vw,23px);width:clamp(290px,25.5vw,518px);margin-top:clamp(24px,6.8vh,94px);display:grid;gap:1.6vh}
+#mode,#start{width:100%;position:relative;text-align:left;overflow:hidden}
+#mode{border:1px solid #99b6cf69;background:linear-gradient(100deg,#172632ca,#0b151fe3);justify-content:flex-start;height:clamp(60px,8.7vh,98px);gap:1em}
+#mode:hover{border-color:var(--orange);color:white;background-color:#354350}
+.thumb{width:30%;height:100%;background:linear-gradient(90deg,transparent 60%,#182632),url('/assets/textures/vale.webp') 27% center/cover}
+.mode-copy{display:grid;gap:.22em}
+.mode-copy strong{font-size:1.12em;line-height:1.35}
+.mode-copy small{color:#ced5da;font-weight:500;font-size:.82em;white-space:nowrap}
+#mode>svg{position:absolute;right:1em;color:#d6dfe8}
+#start,.primary{color:#101419;font-weight:900;background:#ff7827;box-shadow:inset 0 1px #ffb777}
+#start{height:clamp(66px,9.35vh,111px);background:linear-gradient(110deg,#ff8b33,#ff6718);font-size:clamp(24px,2.05vw,42px);letter-spacing:.02em;gap:.52em;clip-path:polygon(0 0,100% 0,100% 81%,96% 100%,0 100%)}
+#start:after{position:absolute;bottom:0;right:-2%;width:19%;height:100%;content:"";transform:skew(-26deg);background:repeating-linear-gradient(90deg,#61220030 0 5px,transparent 5px 10px)}
+#start>svg{stroke-width:3;width:1.15em;transition:transform .3s}
+#start:hover,.primary:hover{color:#060b0e;filter:brightness(1.18)}
+#start:hover svg{transform:translateX(.3em)}
+footer{bottom:0;justify-content:space-between;height:clamp(48px,7.5vh,76px);font-size:clamp(13px,1vw,18px);border-top:1px solid var(--line);background:#060d17a6;color:#d6dee5}
+footer>div{gap:1.7em}
+footer button{gap:.65em;font-weight:550}
+footer button svg{font-size:1.17em;color:#d5e0e8}
+footer .divider{height:1.25em}
+.status{gap:.85em;letter-spacing:.06em;color:#9faeba;font:600 1.08em var(--display)}
+.status span{font:500 .87em "Noto Sans KR Variable";letter-spacing:0;color:#cbd4dc}
+.status b{width:1px;height:.84em;background:#ffffff36}
+.status i{width:.49em;height:.49em;border-radius:50%;background:#62e4b0;box-shadow:0 0 10px #56f6ac9c}
+#overlay,#loading{background:#030810ae;backdrop-filter:blur(12px);display:grid;place-items:center;z-index:5;animation:fade .22s}
+#loading{display:flex;gap:20px;flex-direction:column;justify-content:center;background:#080f18}
+#loading>div{font:50px 'Anton'}
+#loading progress{width:260px}
+.panel{width:min(438px,93vw);max-height:93dvh;overflow:auto;overscroll-behavior:contain;background:linear-gradient(135deg,#192736fa,#0e1721fa);border:1px solid #b8d7f938;box-shadow:0 22px 120px #0008;animation:up .23s}
+@keyframes up{from{opacity:.3;transform:translateY(14px)}}
+.panel.wide{width:min(730px,93vw)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:21px 26px;border-bottom:1px solid var(--line)}
+.panel small{color:var(--orange);font:600 14px var(--display);letter-spacing:.2em}
+.panel-head .square{font-size:20px}
+.panel h2{font-size:25px;font-weight:800;margin-top:3px}
+.body{padding:22px 26px 27px}
+.banner{height:135px;background:url('/assets/textures/vale.webp') center/cover;margin-bottom:17px}
+.primary,.secondary{width:100%;height:52px;font-size:17px;margin-top:19px}
+.secondary{border:1px solid var(--line);margin-top:10px;font-weight:600}
+p{font-size:14px;color:#b5c3d1;line-height:1.68;margin-top:12px;word-break:keep-all}
+.numbers,.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:0 25px}
+.controls>div,.numbers>div,.field{display:flex;align-items:center;gap:.85em;font-size:15px;border-bottom:1px solid var(--line);padding:12px 0;justify-content:space-between}
+.numbers>div{font-size:14px;color:#b5c3d1}
+.numbers strong{font:600 26px var(--display);color:#fff}
+kbd{font:600 16px var(--display),'Noto Sans KR Variable';color:#ffd3b8;border:1px solid #fff3;min-width:32px;padding:4px 9px;text-align:center}
+input,select{border:1px solid #96b4cf66;padding:8px 12px;background:#0a1420;min-width:0}
+input[type=range]{margin-left:auto;padding:0;width:46%}
+input[type=checkbox]{width:20px;height:20px}
+output{font:600 19px var(--display);text-align:right;width:28px}
+#nick{width:100%}
+.studio{display:grid;grid-template-columns:56% auto;gap:26px;align-items:center}
+.studio h3{font-size:32px}
+#model{width:100%;height:min(490px,55vh);cursor:grab;touch-action:none;background:radial-gradient(#31465a,#0a1420)}
+.swatches{display:flex;gap:10px;margin:16px 0 28px}
+.swatches button{width:30px;aspect-ratio:1}
+.chosen{outline:white solid 2px;outline-offset:3px}
+@media(max-width:850px){
+  :root{--edge:3vw}
+  header{height:64px}
+  nav{gap:1.5vw}
+  .personal{gap:6px}
+  #profile .rank,.personal .divider{display:none}
+  .hero{font-size:min(11vw,12vh);left:5vw}
+  .actions{width:270px}
+}
+@media(max-width:640px){
+  header{height:92px;align-content:center;flex-wrap:wrap;font-size:14px}
+  .logo{width:42px}header>.divider{display:none}
+  nav{order:3;width:100%;height:40px;margin:0;justify-content:space-around}
+  #profile .rank{display:flex}
+  #name{max-width:32vw}
+  #art{background-position:68% center}
+  .shade{background:linear-gradient(transparent 5%,#07101a66 42%,#07101add 88%)}
+  .hero{top:auto;bottom:12vh;transform:none;font-size:min(15.4vw,11vh);left:7vw}
+  footer{font-size:12px;height:47px}footer>div{gap:12px}
+  .actions{width:min(86vw,340px);margin-top:4vh}
+  .status b,.status span{display:none}
+  .studio{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  #model{height:38vh}.swatches{margin-bottom:10px}
+  .controls{grid-template-columns:1fr}.controls>div{padding:6px 0}
+  .body,.panel-head{padding:16px}.numbers{gap:6px}
+}
+@media(max-height:600px){
+  header{height:46px;font-size:13px}footer{height:36px}
+  .hero{font-size:12.4vh;left:6vw;top:50%;bottom:auto;transform:translateY(-47%)}
+  .kicker{font-size:11px;margin-bottom:1em}
+  .actions{gap:7px;margin-top:4vh;width:240px;font-size:12px}
+  #mode{height:48px}#start{height:48px;font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}#sparks{display:none}}
