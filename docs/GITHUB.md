@@ -1,8 +1,10 @@
 # GitHub Pages에서 게임 열기
 
-이 설정은 처음 한 번만 하면 됩니다. 이후에는 `main` 브랜치에 변경 사항을 저장할 때마다 GitHub가 게임을 검사하고 배포합니다. PC에 개발 프로그램을 설치하거나 명령어를 입력할 필요가 없습니다.
+**[게임 바로 열기](https://bbori1121.github.io/LAST-FRONTIER/)**
 
-이 프로젝트는 [BBORI1121/LAST-FRONTIER](https://github.com/BBORI1121/LAST-FRONTIER)에 파일이 올라가 있습니다. 해당 저장소를 사용하는 경우에는 **[Pages 설정 열기](https://github.com/BBORI1121/LAST-FRONTIER/settings/pages)**를 누르고 3번부터 진행하세요. 1번과 2번은 사본을 새 저장소에 배포할 때만 필요합니다.
+[원본 저장소](https://github.com/BBORI1121/LAST-FRONTIER)에서는 자동 배포가 설정되어 있습니다. PC에 개발 프로그램을 설치하거나 명령어를 입력할 필요가 없습니다. 경기 기록과 설정은 접속 주소마다 따로 저장되므로 계속 사용할 주소를 즐겨찾기에 추가하세요.
+
+아래 절차는 사본을 새 저장소에 배포할 때 사용합니다. 기존 저장소에서 Pages를 다시 켜려면 3번부터 진행하세요.
 
 ## 1. 저장소 준비하기
 

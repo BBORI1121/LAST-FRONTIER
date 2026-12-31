@@ -1,6 +1,8 @@
 # LAST-FRONTIER
 3D Battle Royale Game
 
+**[LAST FRONTIER 게임 시작하기](https://bbori1121.github.io/LAST-FRONTIER/)**
+
 **LAST FRONTIER**는 브라우저에서 실행되는 한국어 3D 생존 게임입니다. PC용 최신 Chrome 또는 Edge와 WebGL 2, 키보드와 마우스를 권장합니다.
 
 ## 처음 플레이하기
@@ -47,6 +49,8 @@ v0.6.0-beta.1은 한 브라우저에서 AI와 겨루는 베타입니다. 지도�
 
 ## GitHub Pages 자동 배포
 
-[저장소의 Pages 설정](https://github.com/BBORI1121/LAST-FRONTIER/settings/pages)에서 **Build and deployment → Source → GitHub Actions**를 선택하세요. [배포 워크플로](https://github.com/BBORI1121/LAST-FRONTIER/actions/workflows/deploy.yml)에서 **Run workflow → main → Run workflow**를 누르면 처음 게시됩니다. 게시가 끝나면 Settings → Pages → Visit site를 누르세요. Pages가 꺼져 있을 때는 빌드만 검증하고 게시 단계는 건너뜁니다. 이후 main에 변경이 올라가면 테스트와 빌드가 성공한 경우에만 dist가 배포됩니다. Vite의 상대 경로를 사용해 저장소 이름이 주소에 포함되어도 동작합니다.
+이 저장소는 GitHub Pages에 연결되어 있습니다. `main`에 변경 사항을 올리면 GitHub Actions에서 테스트와 빌드를 거쳐 자동으로 같은 주소에 게시합니다. 게임을 실행할 때는 위 링크만 열면 됩니다.
+
+[배포 기록](https://github.com/BBORI1121/LAST-FRONTIER/actions/workflows/deploy.yml)에서 최근 실행을 열어 **build**와 **deploy**가 모두 성공했는지 확인할 수 있습니다. Pages가 꺼진 사본에서 실행하면 게시 단계를 건너뜁니다.
 
 [버튼별 상세 안내](docs/GITHUB.md) · [개발 범위](ROADMAP.md) · [변경 이력](CHANGELOG.md) · [라이선스](ASSET_LICENSES.md)
